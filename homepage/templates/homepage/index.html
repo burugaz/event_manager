@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Главная – Event Manager
+{% endblock %}
+
+{% block content %}
+    <h1 class="display-4">Event Manager</h1>
+
+    <p class="lead">
+        Система организации корпоративных мероприятий.
+    </p>
+    <p>Основные разделы:</p>
+    <a href="{% url 'events:list' %}" class="btn btn-primary me-2">
+        Мероприятия
+    </a>
+    <a href="{% url 'registrations:list' %}" class="btn btn-secondary">
+        Регистрации
+    </a>
+{% endblock %}

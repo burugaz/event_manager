@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if event %}
+        {{ event.title }} – Event Manager
+    {% else %}
+        Мероприятие не найдено – Event Manager
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% if event %}
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">
+                    {{ event.title|default:"Без названия" }}
+                </h1>
+
+                <p class="card-text">
+                    <strong>ID:</strong> {{ event.id }}
+                </p>
+
+                <p class="card-text">
+                    <strong>Дата:</strong>
+                    {{ event.date|date:"d.m.Y" }}
+                </p>
+
+                <p class="card-text">
+                    <strong>Вместимость:</strong>
+                    {{ event.capacity }} человек
+                </p>
+
+                <p class="card-text">
+                    <strong>Зарегистрировано:</strong>
+                    {{ registered_count }} из {{ event.capacity }}
+                    (свободно: {{ free_seats }}, заполнено: {{ fill_percent }}%)
+                </p>
+
+                <p class="card-text">
+                    <strong>Статус регистрации:</strong>
+                    {{ status_text }}
+                </p>
+
+                <h2 class="h5 mt-4">Зарегистрированные сотрудники</h2>
+                <ul class="list-group mb-3">
+                    {% for registration in event_registrations %}
+                        <li class="list-group-item">
+                            {{ registration.employee_name }}
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">
+                            Активных регистраций пока нет.
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <h1 class="text-danger">
+            Мероприятие не найдено
+        </h1>
+        <p>
+            Мероприятие с указанным идентификатором отсутствует.
+        </p>
+    {% endif %}
+
+    <a
+        href="{% url 'events:list' %}"
+        class="btn btn-outline-secondary mt-3"
+    >
+        ← к списку мероприятий
+    </a>
+{% endblock %}

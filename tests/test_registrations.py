@@ -7,6 +7,7 @@ from registrations import (
     create_registration,
     cancel_registration,
     count_registrations_for_event,
+    find_registration_by_id,
     is_employee_registered,
     get_event_status_text,
 )
@@ -84,3 +85,14 @@ def test_free_seats_and_status():
 
     create_registration(events, registrations, 1, "Анна", TODAY)
     assert get_event_status_text(event, registrations, TODAY) == "Мест нет"
+
+
+def test_find_registration_by_id():
+    events = make_events()
+    registrations: list[Registration] = []
+    create_registration(events, registrations, 1, "Иван Петров", TODAY)
+
+    found = find_registration_by_id(registrations, 1)
+    assert found is not None
+    assert found.employee_name == "Иван Петров"
+    assert find_registration_by_id(registrations, 99) is None

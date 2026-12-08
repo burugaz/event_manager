@@ -1,9 +1,20 @@
 """Функции работы с регистрациями (объектная модель)."""
 from datetime import date
-from typing import List
+from typing import List, Optional
 from models.event import Event
 from models.registration import Registration
 from events import find_event_by_id
+
+
+def find_registration_by_id(
+    registrations: List[Registration],
+    registration_id: int,
+) -> Optional[Registration]:
+    """Найти регистрацию по идентификатору."""
+    for reg in registrations:
+        if reg.id == registration_id:
+            return reg
+    return None
 
 
 def count_registrations_for_event(registrations: List[Registration], event_id: int) -> int:
