@@ -24,8 +24,10 @@ def stats(request):
     )
 
 
-def event_detail(request, event_id):
-    e = get_object_or_404(Event.objects.occupancy(), pk=event_id)
+def event_detail(request, event_id=None, slug=None):
+    e = get_object_or_404(
+        Event.objects.occupancy(), **({"slug": slug} if slug else {"pk": event_id})
+    )
     return render(
         request,
         "events_app/event_detail.html",

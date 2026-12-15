@@ -65,3 +65,9 @@ INSTALLED_APPS.append("users")
 AUTH_USER_MODEL="users.User"
 DATABASES["default"]["NAME"]=BASE_DIR/"events_orm.sqlite3"
 DATABASES["default"]["OPTIONS"]={"transaction_mode":"IMMEDIATE"}
+
+import os
+if DEBUG and os.getenv('TOOLBAR')=='1':
+    INSTALLED_APPS.append("debug_toolbar")
+    MIDDLEWARE.insert(0,"debug_toolbar.middleware.DebugToolbarMiddleware")
+    INTERNAL_IPS=["127.0.0.1"]

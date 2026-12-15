@@ -14,6 +14,7 @@ class EventQuerySet(models.QuerySet):
 
 
 class Event(models.Model):
+    slug = models.SlugField(blank=True, null=True, unique=True)
     title = models.CharField("Название", max_length=180)
     date = models.DateField("Дата")
     capacity = models.PositiveIntegerField(
@@ -31,3 +32,12 @@ class Event(models.Model):
 
     def __str__(self):
         return f"{self.title} · {self.date:%d.%m.%Y}"
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+
+        return (
+            reverse("events:slug", args=[self.slug])
+            if self.slug
+            else reverse("events:detail", args=[self.pk])
+        )

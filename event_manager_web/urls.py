@@ -10,3 +10,6 @@ urlpatterns = [
     path('events/', include('events_app.urls')),
     path('registrations/', include('registrations_app.urls')),
 ]
+from django.conf import settings
+if "debug_toolbar" in settings.INSTALLED_APPS:
+    urlpatterns += [path("__debug__/",include("debug_toolbar.urls"))]

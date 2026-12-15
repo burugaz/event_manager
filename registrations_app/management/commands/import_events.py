@@ -21,7 +21,7 @@ class Command(BaseCommand):
                 username=f"legacy_{p['id']}", display_name=p["name"], is_active=False
             )
         for e in rows("SELECT * FROM events"):
-            Event.objects.create(**dict(e))
+            Event.objects.create(slug=f"event-{e['id']}", **dict(e))
         for r in rows("SELECT * FROM registrations"):
             Registration.objects.create(
                 pk=r["id"],
