@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Статистика мероприятий{% endblock %}
+{% block content %}
+<h1>Заполняемость мероприятий</h1>
+<table class="table panel"><tr><th>Мероприятие</th><th>Занято</th><th>Свободно</th><th>Всего мест</th></tr>
+{% for e in events %}<tr><td><a href="{% url 'events:detail' e.id %}">{{ e.title }}</a></td><td>{{ e.taken }}</td><td>{{ e.free }}</td><td>{{ e.capacity }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

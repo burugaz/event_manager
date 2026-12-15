@@ -6,6 +6,7 @@
 
 {% block content %}
     <h1>Мероприятия</h1>
+    <form>Свободные места на <input type="date" name="date" value="{{ request.GET.date }}"><button>Найти</button> <a href="?">Сбросить</a></form>
 
     <p class="text-muted">
         Всего мероприятий: {{ events|length }}

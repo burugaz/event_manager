@@ -1,53 +1,36 @@
-from django.conf import settings
 from django.shortcuts import render
+from db.database import rows
 
-from registrations import find_registration_by_id
-from storage import load_events, load_registrations
+QUERY = """SELECT r.*, p.name AS employee_name,e.title,e.date
+ FROM registrations r JOIN employees p ON r.employee_id=p.id
+ JOIN events e ON r.event_id=e.id"""
 
-EVENTS_FILE = str(settings.BASE_DIR / "data" / "events.json")
-REGISTRATIONS_FILE = str(settings.BASE_DIR / "data" / "registrations.json")
+
+def registrations(key=None):
+    records = (
+        rows(QUERY + " ORDER BY e.date")
+        if key is None
+        else rows(QUERY + " WHERE r.id=?", key)
+    )
+    return [
+        dict(r, event=dict(id=r["event_id"], title=r["title"], date=r["date"]))
+        for r in records
+    ]
 
 
 def registration_list(request):
-    events_map = load_events(EVENTS_FILE)
-    registrations_list = load_registrations(
-        REGISTRATIONS_FILE,
-        events_map,
-    )
-    registrations_list = sorted(
-        registrations_list,
-        key=lambda reg: reg.event.date,
-    )
-
-    context = {
-        "registrations": registrations_list,
-    }
-
     return render(
         request,
         "registrations_app/registration_list.html",
-        context,
+        dict(registrations=registrations()),
     )
 
 
 def registration_detail(request, registration_id):
-    events_map = load_events(EVENTS_FILE)
-    registrations_list = load_registrations(
-        REGISTRATIONS_FILE,
-        events_map,
-    )
-    registration = find_registration_by_id(
-        registrations_list,
-        registration_id,
-    )
-
-    context = {
-        "registration": registration,
-    }
-
+    data = registrations(registration_id)
     return render(
         request,
         "registrations_app/registration_detail.html",
-        context,
-        status=404 if registration is None else 200,
+        dict(registration=data[0] if data else None),
+        status=200 if data else 404,
     )

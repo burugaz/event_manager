@@ -1,0 +1,12 @@
+SELECT * FROM events WHERE capacity>=50;
+SELECT * FROM events WHERE date BETWEEN '2026-12-01' AND '2026-12-31';
+SELECT * FROM events ORDER BY date LIMIT 2 OFFSET 1;
+SELECT e.title,r.id FROM events e JOIN registrations r ON e.id=r.event_id;
+SELECT p.name,e.title FROM employees p JOIN registrations r ON p.id=r.employee_id JOIN events e ON r.event_id=e.id WHERE r.is_cancelled=0;
+SELECT count(*) FROM registrations WHERE is_cancelled=0;
+SELECT min(capacity),avg(capacity),max(capacity),sum(capacity) FROM events;
+SELECT event_id,count(*) FROM registrations WHERE is_cancelled=0 GROUP BY event_id;
+SELECT employee_id,count(*) FROM registrations GROUP BY employee_id HAVING count(*)>1;
+SELECT date,sum(capacity) FROM events GROUP BY date ORDER BY date;
+SELECT * FROM occupancy WHERE free>0 ORDER BY date;
+SELECT title,round(100.0*taken/capacity,1) AS percent FROM occupancy ORDER BY percent DESC;
