@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('registrations_app', '0002_initial'),
+        ("registrations_app", "0002_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='registration',
-            name='comment',
-            field=models.CharField(blank=True, max_length=240, verbose_name='Комментарий'),
+            model_name="registration",
+            name="comment",
+            field=models.CharField(blank=True, max_length=240, verbose_name="Комментарий"),
         ),
     ]

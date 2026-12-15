@@ -1,5 +1,6 @@
 import json
 from contextlib import closing
+
 from .database import ROOT, connect
 
 
@@ -21,7 +22,8 @@ def main():
                 (r["employee"],),
             )
             db.execute(
-                "INSERT INTO registrations SELECT :id,:event_id,id,:is_cancelled FROM employees WHERE name=:employee ON CONFLICT(id) DO NOTHING",
+                "INSERT INTO registrations SELECT :id,:event_id,id,:is_cancelled "
+                "FROM employees WHERE name=:employee ON CONFLICT(id) DO NOTHING",
                 r,
             )
         for table in ("events", "employees", "registrations"):

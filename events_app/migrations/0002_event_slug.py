@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('events_app', '0001_initial'),
+        ("events_app", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='event',
-            name='slug',
+            model_name="event",
+            name="slug",
             field=models.SlugField(blank=True, null=True, unique=True),
         ),
     ]

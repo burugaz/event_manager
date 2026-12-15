@@ -1,5 +1,5 @@
-import pytest
 from datetime import date
+
 from models.event import Event
 from models.registration import Registration
 from storage import (

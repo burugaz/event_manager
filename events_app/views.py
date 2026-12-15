@@ -1,6 +1,8 @@
-from django.shortcuts import render, get_object_or_404
-from django.utils.timezone import localdate
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, render
 from django.utils.dateparse import parse_date
+from django.utils.timezone import localdate
+
 from .models import Event
 
 
@@ -10,10 +12,10 @@ def event_list(request):
         day = parse_date(request.GET.get("date", ""))
     except ValueError:
         day = None
+    if request.GET.get("date") and day is None:
+        return HttpResponseBadRequest("Некорректная дата. Используйте ГГГГ-ММ-ДД.")
     events = Event.objects.available(day) if day else Event.objects.all()
-    return render(
-        request, "events_app/event_list.html", {"events": events, "today": today}
-    )
+    return render(request, "events_app/event_list.html", {"events": events, "today": today})
 
 
 def stats(request):

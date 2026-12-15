@@ -17,9 +17,7 @@ class RegistrationList(LoginRequiredMixin, DataMixin, ListView):
 
     def get_queryset(self):
         self.filters = FilterForm(self.request.GET)
-        return self.filters.apply(
-            Registration.objects.related().for_user(self.request.user)
-        )
+        return self.filters.apply(Registration.objects.related().for_user(self.request.user))
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(filter_form=self.filters, **kwargs)

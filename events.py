@@ -1,6 +1,8 @@
 """Функции работы с мероприятиями (объектная модель)."""
+
 from datetime import date
 from typing import List, Optional
+
 from models.event import Event
 
 
@@ -27,10 +29,7 @@ def add_event(
     new_id = max((e.id for e in events), default=0) + 1
 
     new_event = Event(
-        event_id=new_id,
-        title=title.strip(),
-        event_date=event_date,
-        capacity=capacity
+        event_id=new_id, title=title.strip(), event_date=event_date, capacity=capacity
     )
     events.append(new_event)
     return new_event
@@ -39,10 +38,7 @@ def add_event(
 def find_events_by_title(events: List[Event], query: str) -> List[Event]:
     """Найти мероприятия по подстроке названия."""
     query_lower = query.strip().casefold()
-    return [
-        event for event in events
-        if query_lower in event.title.casefold()
-    ]
+    return [event for event in events if query_lower in event.title.casefold()]
 
 
 def sort_events_by_date(events: List[Event]) -> List[Event]:

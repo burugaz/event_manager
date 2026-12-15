@@ -70,7 +70,6 @@ DATABASES["default"]["NAME"] = BASE_DIR / "events_orm.sqlite3"
 DATABASES["default"]["OPTIONS"] = {"transaction_mode": "IMMEDIATE"}
 
 
-
 if DEBUG and os.getenv("TOOLBAR") == "1":
     INSTALLED_APPS.append("debug_toolbar")
     MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")

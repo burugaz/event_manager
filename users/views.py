@@ -15,7 +15,7 @@ class Signup(CreateView):
 class Profile(LoginRequiredMixin, UpdateView):
     form_class = ProfileForm
     template_name = "profile.html"
-    success_url = reverse_lazy("profile",query={"saved":1})
+    success_url = reverse_lazy("profile", query={"saved": 1})
 
     def get_object(self, queryset=None):
         return self.request.user

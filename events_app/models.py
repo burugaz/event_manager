@@ -1,6 +1,6 @@
-from django.db import models
-from django.db.models import Count, Q, F
 from django.core.validators import MinValueValidator
+from django.db import models
+from django.db.models import Count, F, Q
 
 
 class EventQuerySet(models.QuerySet):
@@ -17,17 +17,13 @@ class Event(models.Model):
     slug = models.SlugField(blank=True, null=True, unique=True)
     title = models.CharField("Название", max_length=180)
     date = models.DateField("Дата")
-    capacity = models.PositiveIntegerField(
-        "Вместимость", validators=[MinValueValidator(1)]
-    )
+    capacity = models.PositiveIntegerField("Вместимость", validators=[MinValueValidator(1)])
     objects = EventQuerySet.as_manager()
 
     class Meta:
         ordering = ("date", "pk")
         constraints = [
-            models.CheckConstraint(
-                condition=Q(capacity__gt=0), name="positive_capacity"
-            )
+            models.CheckConstraint(condition=Q(capacity__gt=0), name="positive_capacity")
         ]
 
     def __str__(self):

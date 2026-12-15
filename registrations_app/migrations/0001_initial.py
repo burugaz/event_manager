@@ -5,23 +5,47 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
-        ('events_app', '0001_initial'),
+        ("events_app", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Registration',
+            name="Registration",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('status', models.CharField(choices=[('active', 'Активна'), ('cancelled', 'Отменена'), ('completed', 'Завершена')], default='active', max_length=12, verbose_name='Статус')),
-                ('event', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='registrations', to='events_app.event', verbose_name='Мероприятие')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("active", "Активна"),
+                            ("cancelled", "Отменена"),
+                            ("completed", "Завершена"),
+                        ],
+                        default="active",
+                        max_length=12,
+                        verbose_name="Статус",
+                    ),
+                ),
+                (
+                    "event",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="registrations",
+                        to="events_app.event",
+                        verbose_name="Мероприятие",
+                    ),
+                ),
             ],
             options={
-                'ordering': ('event__date', 'pk'),
+                "ordering": ("event__date", "pk"),
             },
         ),
     ]

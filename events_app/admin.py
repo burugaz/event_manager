@@ -1,5 +1,7 @@
 from django.contrib import admin
+
 from registrations_app.models import Registration
+
 from .models import Event
 
 

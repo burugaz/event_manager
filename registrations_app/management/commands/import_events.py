@@ -1,9 +1,10 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
-from db.database import rows, ROOT
+
+from db.database import ROOT, rows
 from events_app.models import Event
-from users.models import User
 from registrations_app.models import Registration
+from users.models import User
 
 
 class Command(BaseCommand):
@@ -30,5 +31,6 @@ class Command(BaseCommand):
                 status="cancelled" if r["is_cancelled"] else "active",
             )
         self.stdout.write(
-            f"{len(people)} сотрудников, {Event.objects.count()} мероприятий, {Registration.objects.count()} регистраций"
+            f"{len(people)} сотрудников, {Event.objects.count()} мероприятий, "
+            f"{Registration.objects.count()} регистраций"
         )

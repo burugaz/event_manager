@@ -1,10 +1,11 @@
-# Event Manager • ПР9 • Django ORM
+# Event Manager • ПР15
 Python 3.10+, Django 5.2. Из корня в виртуальном окружении выполните:
 
     python -m pip install -r requirements.txt
     python -m db.import_json
     python manage.py migrate
     python manage.py import_events
+    python manage.py setup_groups
     python manage.py check
     python manage.py test homepage
     python -m pytest
@@ -20,3 +21,15 @@ db/database.py открывает data/events.sqlite с контролем вн�
 
 ## ПР14 • Учётные записи
 Выполните python manage.py setup_groups. В /admin/auth/group/ проверьте разрешения организаторов. Для доступа к админке нужен флаг staff. В /accounts/signup/ создайте два аккаунта. У каждого собственный список и свои действия, чужой ID возвращает 404. Письма сброса пароля пишутся локально в sent_emails. Не выкладывайте их. Учебные настройки DEBUG и ключ предназначены только для локального запуска.
+
+## ПР15 • Тестирование
+Выполните из корня проекта в активном окружении:
+
+    python manage.py check
+    python manage.py makemigrations --check --dry-run
+    pytest -v
+    pytest -q registrations_app/tests
+    pytest -q -k foreign
+    pytest -q events_app/tests/test_models.py::test_invalid_date
+
+pytest-django создаёт изолированную базу. Тесты не требуют импорта JSON. Для демонстрации доступны ветки practice-5, practice-6, practice-7, practice-13, practice-14, practice-15. Используйте отдельные каталоги для разных версий. В ПР5–6 источником служит JSON, в ПР7 используется SQLite напрямую, далее Django ORM. В истории practices-5-15 также выделены коммиты PR9, PR10 и PR11.

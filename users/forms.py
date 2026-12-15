@@ -10,11 +10,7 @@ class EmployeeFields(forms.ModelForm):
 
     def clean_email(self):
         value = self.cleaned_data["email"].lower()
-        if (
-            User.objects.exclude(pk=self.instance.pk)
-            .filter(email__iexact=value)
-            .exists()
-        ):
+        if User.objects.exclude(pk=self.instance.pk).filter(email__iexact=value).exists():
             raise forms.ValidationError("Этот адрес уже используется.")
         return value
 

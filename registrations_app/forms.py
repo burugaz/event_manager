@@ -1,6 +1,8 @@
 from django import forms
 from django.utils.timezone import localdate
+
 from events_app.models import Event
+
 from .models import Registration
 
 
@@ -59,9 +61,7 @@ class RegistrationForm(forms.ModelForm):
         event = data.get("event")
         if not event:
             return data
-        others = event.registrations.exclude(pk=self.instance.pk).exclude(
-            status="cancelled"
-        )
+        others = event.registrations.exclude(pk=self.instance.pk).exclude(status="cancelled")
         if others.filter(owner_id=self.instance.owner_id).exists():
             raise forms.ValidationError("Вы уже записаны.")
         if others.count() >= event.capacity:
