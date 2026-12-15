@@ -11,7 +11,8 @@
         Всего регистраций: {{ page_obj.paginator.count }}
     </p>
 
-    <form><input name="q" value="{{ request.GET.q }}" placeholder="Мероприятие"><select name="status"><option value="">Все</option><option value="active">Активные</option><option value="cancelled">Отменённые</option></select><button name="sort" value="desc">По убыванию даты</button></form>
+    <a class="btn btn-primary" href="{% url "registrations:create" %}">Новая регистрация</a>
+    <form class="filters">{{ filter_form.as_p }}<button>Показать</button><a href="?">Сбросить</a></form>
     <ul class="list-group">
         {% for registration in registrations %}
             <li class="list-group-item d-flex justify-content-between align-items-center">

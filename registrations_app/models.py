@@ -15,6 +15,8 @@ class RegistrationQuerySet(models.QuerySet):
 
 
 class Registration(models.Model):
+    comment = models.CharField("Комментарий", max_length=240, blank=True)
+
     class Status(models.TextChoices):
         ACTIVE = "active", "Активна"
         CANCELLED = "cancelled", "Отменена"

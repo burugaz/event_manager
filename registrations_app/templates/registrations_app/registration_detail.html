@@ -36,6 +36,11 @@
                 <p class="card-text">
                     <strong>Статус:</strong>
                     {% include "registrations_app/includes/registration_status.html" %}
+                </p><p>{{ registration.comment }}</p>
+                {% if registration.status == "active" and user == registration.owner %}
+                <a href="{% url "registrations:edit" registration.pk %}">Редактировать</a>
+                <form method="post" action="{% url "registrations:cancel" registration.pk %}">{% csrf_token %}<button>Отменить регистрацию</button></form>
+                {% endif %}<p>
                 </p>
             </div>
         </div>
