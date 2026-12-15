@@ -18,3 +18,20 @@ body {
 .registration-status {
     font-weight: 600;
 }
+body { background:#f3f6fa; color:#172d47; font:16px/1.5 system-ui,sans-serif; margin:0 }
+.container { width:92%; max-width:1080px; margin:auto }
+header.container, nav, .filters {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+header.container {border-bottom:1px solid #ccd7e4;margin-bottom:24px}
+.event-logo {width:64px}
+a, .nav-link {color:#075c84;text-decoration:none}
+a:hover {text-decoration:underline}
+h1 {font-size:30px;font-weight:650}
+h2 {font-size:21px}
+.card,.list-group-item,.panel {background:white;padding:16px;border:1px solid #dde4ee;border-radius:12px}
+.event-card {display:inline-block;vertical-align:top;width:min(100%,400px);margin-right:8px}
+.list-group {padding:0;list-style:none}
+.list-group-item {margin-bottom:6px;display:flex;justify-content:space-between}
+input,select,button,.btn {border:1px solid #b2c2d1;border-radius:7px;padding:7px 12px;max-width:100%}
+button,.btn-primary,.btn-secondary {background:#075c84;color:white;cursor:pointer}
+.errorlist,.text-danger {color:#aa263b}
+footer, .helptext {font-size:14px;color:#51657a}
