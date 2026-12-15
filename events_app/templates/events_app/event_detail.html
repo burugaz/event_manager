@@ -41,18 +41,6 @@
                     {{ status_text }}
                 </p>
 
-                <h2 class="h5 mt-4">Зарегистрированные сотрудники</h2>
-                <ul class="list-group mb-3">
-                    {% for registration in event_registrations %}
-                        <li class="list-group-item">
-                            {{ registration.employee_name }}
-                        </li>
-                    {% empty %}
-                        <li class="list-group-item">
-                            Активных регистраций пока нет.
-                        </li>
-                    {% endfor %}
-                </ul>
             </div>
         </div>
     {% else %}

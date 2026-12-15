@@ -1,30 +1,36 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect
 from django.db import transaction
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, View
+from django.shortcuts import redirect
+from django.views.generic import CreateView, DetailView, ListView, UpdateView, View
 from django.views.generic.detail import SingleObjectMixin
+
 from homepage.mixins import DataMixin
-from .models import Registration
+
 from .forms import FilterForm, RegistrationForm
+from .models import Registration
 
 
-class RegistrationList(DataMixin, ListView):
+class RegistrationList(LoginRequiredMixin, DataMixin, ListView):
     title = "Регистрации"
     context_object_name = "registrations"
     template_name = "registrations_app/registration_list.html"
 
     def get_queryset(self):
         self.filters = FilterForm(self.request.GET)
-        return self.filters.apply(Registration.objects.related())
+        return self.filters.apply(
+            Registration.objects.related().for_user(self.request.user)
+        )
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(filter_form=self.filters, **kwargs)
 
 
-class RegistrationDetail(DataMixin, DetailView):
+class RegistrationDetail(LoginRequiredMixin, DataMixin, DetailView):
     title = "Карточка регистрации"
     pk_url_kwarg = "registration_id"
-    queryset = Registration.objects.related()
+
+    def get_queryset(self):
+        return Registration.objects.related().for_user(self.request.user)
 
 
 class ActiveOwnerMixin(LoginRequiredMixin):

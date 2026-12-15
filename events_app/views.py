@@ -37,6 +37,5 @@ def event_detail(request, event_id=None, slug=None):
             free_seats=e.free,
             fill_percent=round(100 * e.taken / e.capacity, 1),
             status_text="Открыта" if e.free and e.date >= localdate() else "Закрыта",
-            event_registrations=e.registrations.active().related(),
         ),
     )
