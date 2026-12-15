@@ -24,3 +24,4 @@ data/*.sqlite
 sent_emails/
 media/
 .coverage
+events_orm.sqlite3

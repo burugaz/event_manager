@@ -1,36 +1,26 @@
-from django.shortcuts import render
-from db.database import rows
-
-QUERY = """SELECT r.*, p.name AS employee_name,e.title,e.date
- FROM registrations r JOIN employees p ON r.employee_id=p.id
- JOIN events e ON r.event_id=e.id"""
-
-
-def registrations(key=None):
-    records = (
-        rows(QUERY + " ORDER BY e.date")
-        if key is None
-        else rows(QUERY + " WHERE r.id=?", key)
-    )
-    return [
-        dict(r, event=dict(id=r["event_id"], title=r["title"], date=r["date"]))
-        for r in records
-    ]
+from django.shortcuts import render, get_object_or_404
+from django.core.paginator import Paginator
+from .models import Registration
 
 
 def registration_list(request):
+    data = Registration.objects.related()
+    if request.GET.get("status"):
+        data = data.filter(status=request.GET["status"])
+    if request.GET.get("q"):
+        data = data.filter(event__title__icontains=request.GET["q"])
+    if request.GET.get("sort") == "desc":
+        data = data.order_by("-event__date", "pk")
+    page = Paginator(data, 3).get_page(request.GET.get("page"))
     return render(
         request,
         "registrations_app/registration_list.html",
-        dict(registrations=registrations()),
+        dict(registrations=page, page_obj=page),
     )
 
 
 def registration_detail(request, registration_id):
-    data = registrations(registration_id)
+    item = get_object_or_404(Registration.objects.related(), pk=registration_id)
     return render(
-        request,
-        "registrations_app/registration_detail.html",
-        dict(registration=data[0] if data else None),
-        status=200 if data else 404,
+        request, "registrations_app/registration_detail.html", dict(registration=item)
     )

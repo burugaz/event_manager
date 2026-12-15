@@ -1,9 +1,10 @@
-# Event Manager • ПР7
+# Event Manager • ПР9 • Django ORM
 Python 3.10+, Django 5.2. Из корня в виртуальном окружении выполните:
 
     python -m pip install -r requirements.txt
     python -m db.import_json
     python manage.py migrate
+    python manage.py import_events
     python manage.py check
     python manage.py test homepage
     python -m pytest
@@ -12,3 +13,4 @@ Python 3.10+, Django 5.2. Из корня в виртуальном окруже
 Откройте http://127.0.0.1:8000/ и перейдите к мероприятиям, регистрациям и статистике.
 Проверка поиска мест — /events/?date=2026-12-12. Пустая дата показывает весь каталог.
 db/database.py открывает data/events.sqlite с контролем внешних ключей. Импорт добавляет отсутствующие ID из JSON, одно имя соответствует одному сотруднику. Схема в sql/schema.sql. В sqlite3 data/events.sqlite выполните .read sql/queries.sql для 12 примеров. Консоль python main.py по-прежнему работает с JSON отдельно.
+Веб-интерфейс использует events_orm.sqlite3. Две команды импорта нужны только для первого наполнения. Профили legacy_* отключены и сохраняют связь с архивными записями.

@@ -60,3 +60,8 @@ USE_I18N = True
 USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+INSTALLED_APPS.append("users")
+AUTH_USER_MODEL="users.User"
+DATABASES["default"]["NAME"]=BASE_DIR/"events_orm.sqlite3"
+DATABASES["default"]["OPTIONS"]={"transaction_mode":"IMMEDIATE"}
