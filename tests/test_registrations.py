@@ -1,13 +1,13 @@
 from datetime import date
+
 import pytest
+
+from events import add_event
 from models.event import Event
 from models.registration import Registration
-from events import add_event
 from registrations import (
-    create_registration,
     cancel_registration,
-    count_registrations_for_event,
-    is_employee_registered,
+    create_registration,
     get_event_status_text,
 )
 
@@ -67,7 +67,7 @@ def test_cancel_registration_frees_seat():
 
     # Теперь должно быть место для третьего
     create_registration(events, registrations, 1, "Олег Орлов", TODAY)
-    assert len(registrations) == 3 # Все 3 записи есть, одна отменена
+    assert len(registrations) == 3  # Все 3 записи есть, одна отменена
 
     assert not cancel_registration(registrations, 99)
 
@@ -75,7 +75,7 @@ def test_cancel_registration_frees_seat():
 def test_free_seats_and_status():
     events = make_events()
     registrations: list[Registration] = []
-    event = events[0] # Тимбилдинг, вместимость 2
+    event = events[0]  # Тимбилдинг, вместимость 2
 
     assert get_event_status_text(event, registrations, TODAY) == "Открыта (2 мест)"
 

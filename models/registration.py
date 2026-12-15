@@ -1,5 +1,7 @@
 """Класс, представляющий регистрацию сотрудника."""
+
 from datetime import date
+
 from models.event import Event
 
 
@@ -40,12 +42,7 @@ class Registration:
         reg_date_str = data.get("date")
         reg_date = date.fromisoformat(reg_date_str) if reg_date_str else date.today()
 
-        reg = cls(
-            reg_id=data["id"],
-            event=event,
-            employee_name=data["employee"],
-            reg_date=reg_date
-        )
+        reg = cls(reg_id=data["id"], event=event, employee_name=data["employee"], reg_date=reg_date)
         if data.get("is_cancelled"):
             reg.cancel()
         return reg

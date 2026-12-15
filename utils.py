@@ -1,4 +1,5 @@
 """Вспомогательные функции безопасного ввода."""
+
 from datetime import date, datetime
 
 

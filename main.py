@@ -1,14 +1,16 @@
 """Точка запуска приложения «Система организации корпоративных мероприятий» (ООП)."""
+
 import os
 from datetime import date
-from models.event import Event
-from models.registration import Registration
+
 from events import (
     add_event,
     calculate_fill_percent,
     find_event_by_id,
     sort_events_by_date,
 )
+from models.event import Event
+from models.registration import Registration
 from registrations import (
     cancel_registration,
     count_registrations_for_event,
@@ -50,8 +52,8 @@ def show_events(events: list[Event], registrations: list[Registration]) -> None:
         registered = count_registrations_for_event(registrations, event.id)
         percent = calculate_fill_percent(event, registered)
         print(
-            f'{event.id}. {event.title} | {event.date.strftime("%d.%m.%Y")} | '
-            f'мест занято: {registered}/{event.capacity} ({percent}%)'
+            f"{event.id}. {event.title} | {event.date.strftime('%d.%m.%Y')} | "
+            f"мест занято: {registered}/{event.capacity} ({percent}%)"
         )
 
 
@@ -63,7 +65,7 @@ def show_registrations(registrations: list[Registration]) -> None:
         return
 
     for reg in active_regs:
-        print(f'{reg.id}. {reg.employee_name} -> {reg.event.title} ({reg.event.date.strftime("%d.%m.%Y")})')
+        print(f"{reg.id}. {reg.employee_name} -> {reg.event.title} ({reg.event.date:%d.%m.%Y})")
 
 
 def ask_event_id(events: list[Event]) -> int | None:
@@ -86,7 +88,7 @@ def search_events(events: list[Event]) -> None:
     if not found:
         print("Ничего не найдено")
     for event in found:
-        print(f'{event.id}. {event.title} | {event.date.strftime("%d.%m.%Y")}')
+        print(f"{event.id}. {event.title} | {event.date.strftime('%d.%m.%Y')}")
 
 
 def check_registration_status(
@@ -113,7 +115,7 @@ def register_employee(
     try:
         reg = create_registration(events, registrations, event_id, employee, date.today())
         save_registrations(REGISTRATIONS_FILE, registrations)
-        print(f'Регистрация создана, ID: {reg.id}')
+        print(f"Регистрация создана, ID: {reg.id}")
     except ValueError as error:
         print(f"Ошибка: {error}")
 

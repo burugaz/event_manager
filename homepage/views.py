@@ -1,5 +1,6 @@
 from django.http import HttpResponse
 
+
 def page(title: str, content: str, status: int = 200) -> HttpResponse:
     """Временная функция для формирования HTML-каркаса (ПР5)."""
     bootstrap_css = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -29,6 +30,7 @@ def page(title: str, content: str, status: int = 200) -> HttpResponse:
 </html>"""
     return HttpResponse(html, status=status)
 
+
 def index(request):
     content = """
     <h1 class="display-4">Добро пожаловать в Event Manager</h1>
@@ -37,6 +39,7 @@ def index(request):
     <a href="/registrations/" class="btn btn-secondary">Список регистраций</a>
     """
     return page("Главная – Event Manager", content)
+
 
 def page_not_found(request, exception):
     content = """
