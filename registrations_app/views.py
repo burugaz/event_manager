@@ -1,64 +1,66 @@
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, get_object_or_404, redirect
-from django.core.paginator import Paginator
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import redirect
 from django.db import transaction
-from django.views.decorators.http import require_POST
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, View
+from django.views.generic.detail import SingleObjectMixin
+from homepage.mixins import DataMixin
 from .models import Registration
 from .forms import FilterForm, RegistrationForm
 
 
-def registration_list(request):
-    form = FilterForm(request.GET)
-    page = Paginator(form.apply(Registration.objects.related()), 3).get_page(
-        request.GET.get("page")
-    )
-    return render(
-        request,
-        "registrations_app/registration_list.html",
-        dict(registrations=page, page_obj=page, filter_form=form),
-    )
+class RegistrationList(DataMixin, ListView):
+    title = "Регистрации"
+    context_object_name = "registrations"
+    template_name = "registrations_app/registration_list.html"
+
+    def get_queryset(self):
+        self.filters = FilterForm(self.request.GET)
+        return self.filters.apply(Registration.objects.related())
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(filter_form=self.filters, **kwargs)
 
 
-def registration_detail(request, registration_id):
-    item = get_object_or_404(Registration.objects.related(), pk=registration_id)
-    return render(
-        request, "registrations_app/registration_detail.html", dict(registration=item)
-    )
+class RegistrationDetail(DataMixin, DetailView):
+    title = "Карточка регистрации"
+    pk_url_kwarg = "registration_id"
+    queryset = Registration.objects.related()
 
 
-@login_required
-@transaction.atomic
-def edit(request, registration_id=None):
-    item = (
-        get_object_or_404(
-            Registration.objects.active(), pk=registration_id, owner=request.user
-        )
-        if registration_id
-        else Registration(owner=request.user)
-    )
-    form = RegistrationForm(
-        request.POST if request.method == "POST" else None, instance=item
-    )
-    if request.method == "POST" and form.is_valid():
-        return redirect(form.save())
-    return render(
-        request,
-        "form.html",
-        dict(
-            form=form,
-            title="Редактирование регистрации"
-            if registration_id
-            else "Новая регистрация",
-        ),
-    )
+class ActiveOwnerMixin(LoginRequiredMixin):
+    pk_url_kwarg = "registration_id"
+
+    def get_queryset(self):
+        return Registration.objects.active().for_user(self.request.user)
 
 
-@login_required
-@require_POST
-def cancel(request, registration_id):
-    item = get_object_or_404(
-        Registration.objects.active(), pk=registration_id, owner=request.user
-    )
-    item.status = Registration.Status.CANCELLED
-    item.save(update_fields=["status"])
-    return redirect(item)
+class RegistrationEditor(ActiveOwnerMixin, DataMixin):
+    form_class = RegistrationForm
+    template_name = "form.html"
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        if self.object is None:
+            kwargs["instance"] = Registration(owner=self.request.user)
+        return kwargs
+
+    @transaction.atomic
+    def post(self, *args, **kwargs):
+        return super().post(*args, **kwargs)
+
+
+class RegistrationCreate(RegistrationEditor, CreateView):
+    title = "Новая регистрация"
+
+
+class RegistrationUpdate(RegistrationEditor, UpdateView):
+    title = "Редактирование регистрации"
+
+
+class Cancel(ActiveOwnerMixin, SingleObjectMixin, View):
+    @transaction.atomic
+    def post(self, request, **kwargs):
+        item = self.get_object()
+        item.status = Registration.Status.CANCELLED
+        item.save(update_fields=["status"])
+        return redirect(item)

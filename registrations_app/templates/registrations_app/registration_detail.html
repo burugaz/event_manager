@@ -1,12 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}
-    {% if registration %}
-        Регистрация №{{ registration.id }} – Event Manager
-    {% else %}
-        Регистрация не найдена – Event Manager
-    {% endif %}
-{% endblock %}
+{% block title %}{{ title }} · Event Manager{% endblock %}
 
 {% block content %}
     {% if registration %}
