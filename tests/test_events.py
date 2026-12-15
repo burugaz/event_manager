@@ -1,12 +1,14 @@
 from datetime import date
+
 import pytest
-from models.event import Event
+
 from events import (
     add_event,
     calculate_fill_percent,
     find_event_by_id,
     sort_events_by_date,
 )
+from models.event import Event
 
 
 def make_events() -> list[Event]:

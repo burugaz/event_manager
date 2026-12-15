@@ -1,6 +1,8 @@
 """Загрузка и сохранение данных в JSON-файлах через объекты."""
+
 import json
 import os
+
 from models.event import Event
 from models.registration import Registration
 

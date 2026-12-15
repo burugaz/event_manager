@@ -61,7 +61,8 @@ def event_detail(request, event_id):
                     date.today(),
                 ),
                 "event_registrations": [
-                    reg for reg in registrations_list
+                    reg
+                    for reg in registrations_list
                     if reg.event.id == event.id and not reg.is_cancelled
                 ],
             }
