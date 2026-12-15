@@ -1,9 +1,11 @@
 """Функции работы с регистрациями (объектная модель)."""
+
 from datetime import date
 from typing import List, Optional
+
+from events import find_event_by_id
 from models.event import Event
 from models.registration import Registration
-from events import find_event_by_id
 
 
 def find_registration_by_id(
@@ -19,10 +21,7 @@ def find_registration_by_id(
 
 def count_registrations_for_event(registrations: List[Registration], event_id: int) -> int:
     """Посчитать количество активных регистраций на мероприятие."""
-    return sum(
-        1 for reg in registrations
-        if reg.event.id == event_id and not reg.is_cancelled
-    )
+    return sum(1 for reg in registrations if reg.event.id == event_id and not reg.is_cancelled)
 
 
 def is_employee_registered(
@@ -33,9 +32,11 @@ def is_employee_registered(
     """Проверить, зарегистрирован ли сотрудник на мероприятие."""
     name_lower = employee_name.strip().casefold()
     for reg in registrations:
-        if (reg.event.id == event_id and
-            not reg.is_cancelled and
-            reg.employee_name.casefold() == name_lower):
+        if (
+            reg.event.id == event_id
+            and not reg.is_cancelled
+            and reg.employee_name.casefold() == name_lower
+        ):
             return True
     return False
 
@@ -70,10 +71,7 @@ def create_registration(
     # 3. Создание объекта
     new_id = max((r.id for r in registrations), default=0) + 1
     new_reg = Registration(
-        reg_id=new_id,
-        event=event,
-        employee_name=employee_name.strip(),
-        reg_date=today
+        reg_id=new_id, event=event, employee_name=employee_name.strip(), reg_date=today
     )
     registrations.append(new_reg)
     return new_reg

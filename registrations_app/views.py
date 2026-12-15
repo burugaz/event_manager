@@ -1,4 +1,5 @@
 from django.shortcuts import render
+
 from db.database import rows
 
 QUERY = """SELECT r.*, p.name AS employee_name,e.title,e.date
@@ -8,13 +9,10 @@ QUERY = """SELECT r.*, p.name AS employee_name,e.title,e.date
 
 def registrations(key=None):
     records = (
-        rows(QUERY + " ORDER BY e.date")
-        if key is None
-        else rows(QUERY + " WHERE r.id=?", key)
+        rows(QUERY + " ORDER BY e.date") if key is None else rows(QUERY + " WHERE r.id=?", key)
     )
     return [
-        dict(r, event=dict(id=r["event_id"], title=r["title"], date=r["date"]))
-        for r in records
+        dict(r, event=dict(id=r["event_id"], title=r["title"], date=r["date"])) for r in records
     ]
 
 

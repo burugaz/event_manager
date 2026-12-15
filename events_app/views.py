@@ -1,6 +1,8 @@
-from django.shortcuts import render
-from db.database import rows
 from datetime import date
+
+from django.shortcuts import render
+
+from db.database import rows
 
 
 def event_list(request):
@@ -27,7 +29,8 @@ def event_detail(request, event_id):
         return render(request, "404.html", status=404)
     e = found[0]
     people = rows(
-        "SELECT name AS employee_name FROM employees JOIN registrations ON employees.id=employee_id WHERE event_id=? AND is_cancelled=0",
+        "SELECT name AS employee_name FROM employees JOIN registrations "
+        "ON employees.id=employee_id WHERE event_id=? AND is_cancelled=0",
         event_id,
     )
     return render(
@@ -38,9 +41,7 @@ def event_detail(request, event_id):
             registered_count=e["taken"],
             free_seats=e["free"],
             fill_percent=round(100 * e["taken"] / e["capacity"], 1),
-            status_text="Открыта"
-            if e["free"] and e["date"] >= date.today()
-            else "Закрыта",
+            status_text="Открыта" if e["free"] and e["date"] >= date.today() else "Закрыта",
             event_registrations=people,
         ),
     )
