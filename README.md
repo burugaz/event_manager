@@ -1,4 +1,4 @@
-# Event Manager • ПР9 • Django ORM
+# Event Manager • ПР13
 Python 3.10+, Django 5.2. Из корня в виртуальном окружении выполните:
 
     python -m pip install -r requirements.txt
@@ -16,4 +16,12 @@ db/database.py открывает data/events.sqlite с контролем вн�
 Веб-интерфейс использует events_orm.sqlite3. Две команды импорта нужны только для первого наполнения. Профили legacy_* отключены и сохраняют связь с архивными записями.
 ПР10. python manage.py createsuperuser для /admin/. Задайте TOOLBAR=1 перед запуском runserver для просмотра SQL. При наличии slug ссылка ведёт на /events/by/<slug>/.
 ПР11. Войдите через /admin/ под созданным администратором и откройте /registrations/new/. Фильтры используют GET, запись и отмена — POST. Для будущих мероприятий добавьте даты через /admin/.
-ПР13. В homepage/mixins.py заданы заголовки и размер страницы. Откройте /registrations/?status=active и перейдите на вторую страницу. Для редактирования создайте свою запись.
+
+## ПР13. Классовые представления
+Откройте /registrations/?status=active и перейдите на вторую страницу.
+DataMixin в homepage/mixins.py объединяет title_page, paginate_by и get_mixin_context.
+Заголовок списка задаёт extra_context. RegistrationList считает активные записи
+во всей текущей выборке до деления на страницы. Для пустого набора доступна первая страница.
+При создании форма проверяет дубли по переданному сервером участнику.
+RegistrationCreate.form_valid назначает владельца после проверки.
+Для редактирования создайте свою запись на будущее событие.

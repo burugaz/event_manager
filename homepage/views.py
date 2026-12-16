@@ -5,7 +5,7 @@ from .mixins import DataMixin
 
 class HomeView(DataMixin, TemplateView):
     template_name = "homepage/index.html"
-    title = "Главная"
+    title_page = "Главная"
 
 
 def page_not_found(request, exception):

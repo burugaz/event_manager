@@ -9,7 +9,9 @@ from .forms import FilterForm, RegistrationForm
 
 
 class RegistrationList(DataMixin, ListView):
-    title = "Регистрации"
+    title_page = "Регистрации"
+    allow_empty = True
+    extra_context = {"list_heading": "Регистрации"}
     context_object_name = "registrations"
     template_name = "registrations_app/registration_list.html"
 
@@ -18,11 +20,15 @@ class RegistrationList(DataMixin, ListView):
         return self.filters.apply(Registration.objects.related())
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(filter_form=self.filters, **kwargs)
+        return super().get_context_data(
+            filter_form=self.filters,
+            active_count=self.object_list.active().count(),
+            **kwargs,
+        )
 
 
 class RegistrationDetail(DataMixin, DetailView):
-    title = "Карточка регистрации"
+    title_page = "Карточка регистрации"
     pk_url_kwarg = "registration_id"
     queryset = Registration.objects.related()
 
@@ -41,7 +47,7 @@ class RegistrationEditor(ActiveOwnerMixin, DataMixin):
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         if self.object is None:
-            kwargs["instance"] = Registration(owner=self.request.user)
+            kwargs["participant"] = self.request.user
         return kwargs
 
     @transaction.atomic
@@ -50,11 +56,16 @@ class RegistrationEditor(ActiveOwnerMixin, DataMixin):
 
 
 class RegistrationCreate(RegistrationEditor, CreateView):
-    title = "Новая регистрация"
+    title_page = "Новая регистрация"
+    model = Registration
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
 class RegistrationUpdate(RegistrationEditor, UpdateView):
-    title = "Редактирование регистрации"
+    title_page = "Редактирование регистрации"
 
 
 class Cancel(ActiveOwnerMixin, SingleObjectMixin, View):
