@@ -11,5 +11,10 @@ class Command(BaseCommand):
             content_type__app_label="events_app",
             codename__in=["view_event", "add_event", "change_event"],
         )
-        group.permissions.add(*perms)
+        cancel = Permission.objects.get(
+            content_type__app_label="registrations_app",
+            content_type__model="registration",
+            codename="cancel_any_registration",
+        )
+        group.permissions.add(*perms, cancel)
         self.stdout.write(f"{group}: {group.permissions.count()}")

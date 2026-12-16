@@ -40,6 +40,9 @@ class Registration(models.Model):
     objects = RegistrationQuerySet.as_manager()
 
     class Meta:
+        permissions = [
+            ("cancel_any_registration", "Может отменять любые регистрации"),
+        ]
         ordering = ("event__date", "pk")
         constraints = [
             models.UniqueConstraint(

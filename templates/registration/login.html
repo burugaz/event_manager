@@ -2,6 +2,7 @@
 {% block title %}{{ title }} · Event Manager{% endblock %}
 {% block content %}
 <h1>{{ title }}</h1>
+{% if next %}<p class="panel">Для доступа к странице <strong>{{ next }}</strong> войдите в систему.</p>{% endif %}
 {% if form %}
 <form method="post" class="panel">
     {% csrf_token %}{{ form.as_p }}

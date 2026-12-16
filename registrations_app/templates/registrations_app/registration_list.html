@@ -3,10 +3,10 @@
 {% block title %}{{ title }} · Event Manager{% endblock %}
 
 {% block content %}
-    <h1>Регистрации</h1>
+    <h1>{{ list_heading }}</h1>
 
     <p class="text-muted">
-        Всего регистраций: {{ page_obj.paginator.count }}
+        В выборке: {{ page_obj.paginator.count }} · Активных: {{ active_count }}
     </p>
 
     <a class="btn btn-primary" href="{% url "registrations:create" %}">Новая регистрация</a>
