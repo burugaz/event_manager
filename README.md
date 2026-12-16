@@ -35,3 +35,34 @@ event_manager/
 ├── storage.py                # Загрузка/сохранение данных
 ├── main.py                   # Консольная версия (ПР1-ПР3)
 └── README.md                 # Документация
+```
+
+## Запуск веб-версии ПР5
+
+В корне проекта создайте окружение командой `python -m venv venv`.
+В Windows cmd выполните `venv\Scripts\activate.bat`, в Linux или macOS — `source venv/bin/activate`.
+
+```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py check
+python -m pytest -v
+flake8 . --extend-exclude=venv
+python manage.py runserver
+```
+
+Сайт откроется по адресу http://127.0.0.1:8000/ . Остановить сервер можно сочетанием Ctrl+C.
+
+| Путь | Представление | Результат |
+|---|---|---|
+| / | homepage.views.index | Главная и навигация |
+| /events/ | events_app.views.event_list | Каталог по дате |
+| /events/1/ | events_app.views.event_detail | Название, дата и вместимость события |
+| /registrations/ | registrations_app.views.registration_list | Сотрудники и мероприятия |
+| /registrations/1/ | registrations_app.views.registration_detail | Данные одной заявки |
+
+Цифра в адресе карточки обозначает ID. Запрос /events/999/ на исходных данных возвращает 404.
+Функция page в homepage/views.py формирует HTML и возвращает HttpResponse.
+Сетка, таблицы и кнопки оформлены стилями Bootstrap 5.3 через CDN.
+В ПР5 реализован просмотр данных из data/events.json и data/registrations.json.
+Изменение данных доступно в консольной версии через python main.py.
