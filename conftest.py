@@ -35,3 +35,9 @@ def event(db):
 @pytest.fixture
 def item(owner, event):
     return Registration.objects.create(owner=owner, event=event)
+
+
+@pytest.fixture
+def other_item(other, event):
+    another = Event.objects.create(title="SQL", date=event.date + timedelta(days=1), capacity=2)
+    return Registration.objects.create(owner=other, event=another, comment="Личная заметка")

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Event Manager{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Активные записи всех сотрудников. Личные комментарии скрыты.</p>
+<ul class="list-group">
+    {% for item in registrations %}
+        <li class="list-group-item">
+            № {{ item.pk }} · {{ item.event }}
+            <form method="post" action="{% url 'registrations:manage_cancel' item.pk %}">
+                {% csrf_token %}
+                <button>Отменить запись № {{ item.pk }}</button>
+            </form>
+        </li>
+    {% empty %}
+        <li class="list-group-item">Активных записей нет.</li>
+    {% endfor %}
+</ul>
+{% include "includes/pages.html" %}
+{% endblock %}

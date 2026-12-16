@@ -6,6 +6,9 @@
 </nav>
 <nav>
 {% if user.is_authenticated %}
+{% if is_manager %}
+<a class="badge bg-primary btn-primary" href="{% url 'registrations:manage' %}">Менеджер</a>
+{% endif %}
 <a href="{% url 'profile' %}">{{ user }} · Профиль</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти</button></form>
 {% else %}

@@ -33,10 +33,11 @@ def test_signup(db, client, django_user_model):
 def test_profile(member, owner):
     member.post(
         reverse("profile"),
-        dict(display_name="Анна", email=owner.email, username="changed"),
+        dict(display_name="Анна", email="updated@example.org", username="changed"),
     )
     owner.refresh_from_db()
     assert owner.username == "anna" and owner.display_name == "Анна"
+    assert owner.email == "updated@example.org"
 
 
 def test_reset(client, owner):
@@ -59,3 +60,18 @@ def test_password_change(member, owner):
     owner.refresh_from_db()
     assert owner.check_password("Sunset-8733")
     assert member.get(reverse("profile")).status_code == 200
+
+
+def test_signup_duplicate_name(owner):
+    from users.forms import SignupForm
+
+    data = dict(
+        display_name="Другой",
+        username="newuser",
+        email="other@example.org",
+        password1="Blossom-9352",
+        password2="Blossom-9352",
+    )
+    assert SignupForm(data).is_valid()
+    data["username"] = owner.username
+    assert "username" in SignupForm(data).errors

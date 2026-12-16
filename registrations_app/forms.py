@@ -45,6 +45,10 @@ class FilterForm(forms.Form):
 
 
 class RegistrationForm(forms.ModelForm):
+    def __init__(self, *args, participant=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.participant_id = participant.pk if participant is not None else self.instance.owner_id
+
     class Meta:
         model = Registration
         fields = ("event", "comment")
@@ -62,7 +66,7 @@ class RegistrationForm(forms.ModelForm):
         if not event:
             return data
         others = event.registrations.exclude(pk=self.instance.pk).exclude(status="cancelled")
-        if others.filter(owner_id=self.instance.owner_id).exists():
+        if others.filter(owner_id=self.participant_id).exists():
             raise forms.ValidationError("Вы уже записаны.")
         if others.count() >= event.capacity:
             raise forms.ValidationError("Свободных мест нет.")

@@ -7,6 +7,15 @@ class RegistrationQuerySet(models.QuerySet):
     def active(self):
         return self.filter(status="active")
 
+    def cancelled(self):
+        return self.filter(status="cancelled")
+
+    def completed(self):
+        return self.filter(status="completed")
+
+    def for_date(self, day):
+        return self.filter(event__date=day)
+
     def for_user(self, user):
         return self.filter(owner=user)
 
@@ -40,6 +49,9 @@ class Registration(models.Model):
     objects = RegistrationQuerySet.as_manager()
 
     class Meta:
+        permissions = [
+            ("cancel_any_registration", "Может отменять любые регистрации"),
+        ]
         ordering = ("event__date", "pk")
         constraints = [
             models.UniqueConstraint(

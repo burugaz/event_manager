@@ -26,3 +26,10 @@ def test_public_stats(client, item):
 def test_invalid_date(client, event):
     response = client.get("/events/?date=2026-02-31")
     assert response.status_code == 400
+
+
+def test_event_fields(item):
+    obj = Event.objects.get(pk=item.event_id)
+    assert obj.capacity == 1 and obj.title == "Django"
+    assert str(obj) == f"Django · {obj.date:%d.%m.%Y}"
+    assert item.event == obj
